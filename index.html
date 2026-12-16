@@ -47,11 +47,17 @@ body.detail-on .amb{opacity:.32}
 .w-form{opacity:0;animation:rise .8s 1.6s var(--ease) forwards}
 @keyframes tickOn{to{stroke:#e6c77e}}@keyframes pop{to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.top-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .h-brand{font-size:28px;font-weight:700;line-height:1.5}
 .icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:rgba(4,19,15,.5);border:1px solid var(--em2)}
 .icon-btn svg{width:20px;height:20px;stroke:var(--ivory);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 [dir=ltr] .back svg{transform:scaleX(-1)}
+.tiktok-btn{position:relative;border:1px solid rgba(217,182,106,.55);box-shadow:0 0 0 1px rgba(217,182,106,.18),0 0 16px -4px rgba(217,182,106,.55);transition:transform .15s}
+.tiktok-btn:active{transform:scale(.92)}
+.tiktok-btn svg{width:20px;height:20px;fill:var(--gold-p);stroke:none}
+.tiktok-btn::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(217,182,106,.35);animation:tiktokPulse 2.6s ease-out infinite}
+@keyframes tiktokPulse{0%{transform:scale(.88);opacity:.9}70%{transform:scale(1.28);opacity:0}100%{opacity:0}}
 .hello{color:var(--sage);font-size:15px}
 .uname{font:600 34px/1.35 var(--fd);margin-bottom:20px}
 .hero{display:flex;align-items:center;gap:20px;padding:22px;border-radius:28px;background:linear-gradient(150deg,rgba(19,66,54,.75),rgba(11,43,35,.55));border:1px solid rgba(217,182,106,.22)}
@@ -235,7 +241,7 @@ body.detail-on .amb{opacity:.32}
 .link-inline{color:var(--gold-p);font-weight:700;text-decoration:underline;display:inline}
 .forgot-link{display:block;margin-top:10px;color:var(--gold);font-weight:700;font-size:14px;text-align:start}
 /* =============== */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.tiktok-btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -246,7 +252,7 @@ body.detail-on .amb{opacity:.32}
 <div class="bg"></div><div class="amb" id="amb"></div>
 <div id="app">
 
-<!-- AUTH: Email + Google -->
+<!-- AUTH: Email + Google + Guest -->
 <section class="screen" id="auth">
   <div class="a-wrap">
     <div class="a-logo">
@@ -271,6 +277,7 @@ body.detail-on .amb{opacity:.32}
         </svg>
         <span data-t="gBtnTxt"></span>
       </button>
+      <button type="button" class="btn-line full" style="margin-top:12px" onclick="guestLogin()" data-t="guestBtn"></button>
       <p class="switch-txt"><span data-t="noAcc"></span> <button type="button" class="link-inline" onclick="switchAuth('signup')" data-t="signupLink"></button></p>
     </div>
 
@@ -311,7 +318,12 @@ body.detail-on .amb{opacity:.32}
 <section class="screen" id="home">
   <header class="top">
     <div class="h-brand brand gold-text">هدفك</div>
-    <button class="icon-btn" onclick="openSettings()" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <div class="top-actions">
+      <a class="icon-btn tiktok-btn" href="https://www.tiktok.com/@hdf.70i?_r=1&_t=ZS-9C8w5sBauft" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 5.82c-.7-.78-1.09-1.8-1.09-2.82h-3.03v13.56c0 1.5-1.21 2.73-2.72 2.73a2.73 2.73 0 0 1 0-5.46c.26 0 .51.04.75.1V10.9a5.9 5.9 0 0 0-.75-.05A5.86 5.86 0 0 0 3.9 16.7 5.86 5.86 0 0 0 9.76 22.56a5.86 5.86 0 0 0 5.86-5.86V9.4a8.9 8.9 0 0 0 5.2 1.67V8.04a5.5 5.5 0 0 1-4.22-2.22z"/></svg>
+      </a>
+      <button class="icon-btn" onclick="openSettings()" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    </div>
   </header>
   <p class="hello" id="hello"></p>
   <h2 class="uname" id="uname"></h2>
@@ -485,13 +497,13 @@ const sb=supabase.createClient(SB_URL,SB_KEY);
 
 const I18N={
 ar:{tag:'حط هدفك، وكل خطوة تسويها تقرّبك منه.',name:'اسمك',nameP:'وش نناديك؟',start:'ابدأ',morn:'صباح الخير',eve:'مساء الخير',avg:'متوسط إنجازك',streak:'أيام متتالية',saved:'مدخرات',goals:'أهدافي',all:'الكل',buy:'شراء',sport:'رياضة',habit:'عادات',emptyT:'ما عندك أهداف للحين',emptyP:'شي تبي تشتريه، وزن تبي تنزله، أو مسافة تبي تركضها. ابدأ بأول هدف.',addFirst:'أضف أول هدف',add:'أضف هدف',left:'باقي {n}',complete:'اكتمل الهدف',newG:'هدف جديد',editG:'تعديل الهدف',photo:'ارفع صورة تحفّزك',photoS:'سيارة تبيها، جوال، أو حتى جسمك المثالي (اختياري)',photoC:'اضغط لتغيير الصورة',type:'نوع الهدف',cat:'التصنيف',oName:'اسم التصنيف',oEmoji:'إيموجي',gName:'اسم الهدف',gNameP:'اكتب اسم هدفك',price:'سعر الهدف',amount:'كم هدفك؟',unit:'الوحدة',cUnit:'اكتب الوحدة',initM:'عندك مبلغ جاهز؟ (اختياري)',initA:'أنجزت شي من قبل؟ (اختياري)',due:'موعد الهدف (اختياري)',saveG:'أضف الهدف',save:'حفظ',del:'احذف',delG:'حذف الهدف',delQ:'حذف الهدف؟',delP:'بينحذف الهدف وسجله كامل، وما تقدر ترجعه.',delTxQ:'حذف العملية؟',delTxP:'بتنحسب النتيجة من جديد.',cancel:'إلغاء',tgt:'الهدف',got:'أنجزت',addM:'أضف مبلغ',addP:'سجّل تقدّم',wd:'سحب',fix:'تصحيح',timer:'المؤقت',share:'شارك',plan:'خطة الوصول',planM:'تحتاج {n} كل شهر',planD:'يعني تقريباً {n} في اليوم',dLeft:'باقي {n} يوم على الموعد',dOver:'انتهى موعد الهدف',s1:'شهر',s3:'3 شهور',s6:'6 شهور',s12:'سنة',hist:'السجل',noTx:'ما فيه عمليات للحين. سجّل أول تقدّم وابدأ العد.',txIn:'تقدّم',txOut:'تصحيح',txM:'إيداع',txW:'سحب',txTimer:'المؤقت',txStart:'البداية',src:'وش مصدره؟ (اختياري)',why:'وش سببه؟ (اختياري)',after:'بعدها يصير الباقي {n}',willDone:'بهذا يكتمل هدفك',max:'أنجزت {n} فقط في هذا الهدف',ok:'أضف',sub:'اخصم',tap:'اضغط للعد',go:'ابدأ',pause:'إيقاف',reset:'إعادة',saveT:'احفظ الوقت',timeUp:'خلص الوقت! انضاف {n} للهدف',eTime:'شغّل المؤقت أول',mins:'دقائق',congrats:'مبروك!',gDone:'اكتمل هدفك',shareW:'شارك إنجازك',m25:'ربع الطريق! كمّل 💪',m50:'وصلت نص الطريق 🔥',m75:'باقي القليل، لا توقف 🚀',tAdded:'تمت إضافة الهدف',tSaved:'تم الحفظ',tDel:'تم الحذف',tProg:'تمت إضافة {n}',tSub:'تم خصم {n}',eName:'اكتب اسم الهدف',eTarget:'اكتب رقم الهدف',eAmt:'اكتب الرقم',eMax:'الرقم أكبر من اللي أنجزته',eFull:'مساحة التخزين ممتلئة، جرّب صورة أصغر',eImg:'تعذّرت قراءة الصورة',eYou:'اكتب اسمك',eUnit:'اكتب الوحدة',settings:'الإعدادات',lang:'اللغة',cur:'العملة',backup:'نسخة احتياطية',exp:'تصدير',imp:'استيراد',tImp:'تم استيراد بياناتك',eFile:'الملف غير صالح',badges:'الإنجازات',newBadge:'إنجاز جديد: {n} 🏅',shareQ:'وش هدفك أنت؟',shareTxt:'هدفي: {g}. أنجزت {p}% منه 🎯 #هدفك',hold:'اضغط مطولاً على الصورة عشان تحفظها أو تشاركها',close:'إغلاق',dua:'لا تنسانا من دعاك 🤲',signOut:'تسجيل خروج',
-authTag:'سجّل دخولك أو أنشئ حساب جديد',email:'البريد الإلكتروني',password:'كلمة المرور',forgotQ:'نسيت كلمة المرور؟',loginBtn:'تسجيل الدخول',or:'أو',gBtnTxt:'الدخول مع Google',noAcc:'ماعندك حساب؟',signupLink:'إنشاء حساب',haveAcc:'عندك حساب؟',backToLogin:'تسجيل الدخول',sendCode:'إرسال الكود',codeLabel:'كود التحقق',verifyCode:'تأكيد',resend:'إعادة إرسال الكود',forgotTitle:'استعادة كلمة المرور',forgotDesc:'بنرسل لك رابط على بريدك لإعادة تعيين كلمة المرور',sendReset:'إرسال الرابط',resetTitle:'كلمة مرور جديدة',resetDesc:'اكتب كلمة المرور الجديدة لحسابك',newPassword:'كلمة المرور الجديدة',savePassword:'حفظ',eEmail:'اكتب بريد إلكتروني صحيح',ePass:'كلمة المرور 6 أحرف على الأقل',eCode:'اكتب الكود المرسل لك',eSent:'تم إرسال الكود إلى بريدك',suCodeMsg:'أدخل الكود المرسل إلى {e}',eResetSent:'تم إرسال رابط الاستعادة إلى بريدك',ePassSaved:'تم تحديث كلمة المرور',eAuth:'تعذّر تسجيل الدخول، تأكد من البيانات',
+authTag:'سجّل دخولك أو أنشئ حساب جديد',email:'البريد الإلكتروني',password:'كلمة المرور',forgotQ:'نسيت كلمة المرور؟',loginBtn:'تسجيل الدخول',or:'أو',gBtnTxt:'الدخول مع Google',guestBtn:'الدخول كضيف',noAcc:'ماعندك حساب؟',signupLink:'إنشاء حساب',haveAcc:'عندك حساب؟',backToLogin:'تسجيل الدخول',sendCode:'إرسال الكود',codeLabel:'كود التحقق',verifyCode:'تأكيد',resend:'إعادة إرسال الكود',forgotTitle:'استعادة كلمة المرور',forgotDesc:'بنرسل لك رابط على بريدك لإعادة تعيين كلمة المرور',sendReset:'إرسال الرابط',resetTitle:'كلمة مرور جديدة',resetDesc:'اكتب كلمة المرور الجديدة لحسابك',newPassword:'كلمة المرور الجديدة',savePassword:'حفظ',eEmail:'اكتب بريد إلكتروني صحيح',ePass:'كلمة المرور 6 أحرف على الأقل',eCode:'اكتب الكود المرسل لك',eSent:'تم إرسال الكود إلى بريدك',suCodeMsg:'أدخل الكود المرسل إلى {e}',suLinkMsg:'أرسلنا رابط تأكيد إلى {e}. افتح بريدك واضغط الرابط عشان يفعّل حسابك ويسجّلك تلقائيًا.',eResetSent:'تم إرسال رابط الاستعادة إلى بريدك',ePassSaved:'تم تحديث كلمة المرور',eAuth:'تعذّر تسجيل الدخول، تأكد من البيانات',
 nIn:['راتب','مكافأة','هدية','عيدية','توفير'],nOut:['مصروف','طوارئ','تعديل'],
 bN:['أول هدف','أول خطوة','نص الطريق','هدف مكتمل','7 أيام متتالية','3 أهداف مكتملة','بطل رياضي','مدّخر محترف'],
 units:{km:'كم',kg:'كجم',rep:'مرة',min:'دقيقة',page:'صفحة',step:'خطوة',cup:'كوب',day:'يوم',custom:'أخرى'},
 cats:['سيارة','جوال','ساعة','لابتوب','بي سي','سوني','سماعة','شاشة','كاميرا','بيت','سفر','ذهب','شنطة','حذاء','عطور','دباب','خيل','زواج','حج وعمرة','دراسة','مشروع','طوارئ','هدية','إنقاص وزن','ركض','مشي','دراجة','سباحة','رفع أثقال','ضغط','تمرين','كورة','ملاكمة','قراءة','قرآن','مذاكرة','لغة جديدة','شرب ماء','ترك التدخين','تأمل','برمجة','أخرى']},
 en:{tag:'Set your goal. Every step you take brings you closer.',name:'Your name',nameP:'What should we call you?',start:'Start',morn:'Good morning',eve:'Good evening',avg:'Average progress',streak:'Day streak',saved:'saved',goals:'My goals',all:'All',buy:'Buy',sport:'Fitness',habit:'Habits',emptyT:'No goals yet',emptyP:'Something to buy, weight to lose, or a distance to run. Start with your first goal.',addFirst:'Add your first goal',add:'Add goal',left:'{n} to go',complete:'Goal complete',newG:'New goal',editG:'Edit goal',photo:'Upload a photo that motivates you',photoS:'A dream car, a phone, or your ideal body (optional)',photoC:'Tap to change photo',type:'Goal type',cat:'Category',oName:'Category name',oEmoji:'Emoji',gName:'Goal name',gNameP:'Name your goal',price:'Price',amount:'Your target',unit:'Unit',cUnit:'Type the unit',initM:'Already saved some? (optional)',initA:'Already done some? (optional)',due:'Deadline (optional)',saveG:'Add goal',save:'Save',del:'Delete',delG:'Delete goal',delQ:'Delete this goal?',delP:'The goal and its history will be removed permanently.',delTxQ:'Delete this entry?',delTxP:'Your progress will be recalculated.',cancel:'Cancel',tgt:'Target',got:'Done',addM:'Add money',addP:'Log progress',wd:'Withdraw',fix:'Correct',timer:'Timer',share:'Share',plan:'Your plan',planM:'You need {n} per month',planD:'About {n} per day',dLeft:'{n} days until the deadline',dOver:'Deadline passed',s1:'1 mo',s3:'3 mo',s6:'6 mo',s12:'1 yr',hist:'History',noTx:'No entries yet. Log your first progress to start.',txIn:'Progress',txOut:'Correction',txM:'Deposit',txW:'Withdrawal',txTimer:'Timer',txStart:'Starting point',src:'Source (optional)',why:'Reason (optional)',after:'{n} left after this',willDone:'This completes your goal',max:'You\'ve only done {n} on this goal',ok:'Add',sub:'Subtract',tap:'Tap to count',go:'Start',pause:'Pause',reset:'Reset',saveT:'Save time',timeUp:'Time\'s up! {n} added to your goal',eTime:'Start the timer first',mins:'Minutes',congrats:'Congrats!',gDone:'You completed',shareW:'Share your win',m25:'A quarter of the way! Keep going 💪',m50:'Halfway there 🔥',m75:'Almost there, don\'t stop 🚀',tAdded:'Goal added',tSaved:'Saved',tDel:'Deleted',tProg:'{n} added',tSub:'{n} subtracted',eName:'Enter a goal name',eTarget:'Enter your target',eAmt:'Enter a number',eMax:'That\'s more than you\'ve done',eFull:'Storage is full. Try a smaller photo',eImg:'Couldn\'t read the photo',eYou:'Enter your name',eUnit:'Enter the unit',settings:'Settings',lang:'Language',cur:'Currency',backup:'Backup',exp:'Export',imp:'Import',tImp:'Your data was imported',eFile:'Invalid file',badges:'Achievements',newBadge:'New achievement: {n} 🏅',shareQ:'What\'s your goal?',shareTxt:'My goal: {g}. I\'m {p}% there 🎯 #Hadafak',hold:'Long-press the image to save or share it',close:'Close',dua:'Don\'t forget us in your prayers 🤲',signOut:'Sign out',
-authTag:'Sign in or create a new account',email:'Email',password:'Password',forgotQ:'Forgot password?',loginBtn:'Log in',or:'or',gBtnTxt:'Continue with Google',noAcc:'No account?',signupLink:'Create one',haveAcc:'Have an account?',backToLogin:'Log in',sendCode:'Send code',codeLabel:'Verification code',verifyCode:'Verify',resend:'Resend code',forgotTitle:'Reset password',forgotDesc:'We\'ll email you a link to reset your password',sendReset:'Send link',resetTitle:'New password',resetDesc:'Enter a new password for your account',newPassword:'New password',savePassword:'Save',eEmail:'Enter a valid email',ePass:'Password must be at least 6 characters',eCode:'Enter the code we sent you',eSent:'Code sent to your email',suCodeMsg:'Enter the code sent to {e}',eResetSent:'Reset link sent to your email',ePassSaved:'Password updated',eAuth:'Couldn\'t sign in, check your details',
+authTag:'Sign in or create a new account',email:'Email',password:'Password',forgotQ:'Forgot password?',loginBtn:'Log in',or:'or',gBtnTxt:'Continue with Google',guestBtn:'Continue as guest',noAcc:'No account?',signupLink:'Create one',haveAcc:'Have an account?',backToLogin:'Log in',sendCode:'Send code',codeLabel:'Verification code',verifyCode:'Verify',resend:'Resend code',forgotTitle:'Reset password',forgotDesc:'We\'ll email you a link to reset your password',sendReset:'Send link',resetTitle:'New password',resetDesc:'Enter a new password for your account',newPassword:'New password',savePassword:'Save',eEmail:'Enter a valid email',ePass:'Password must be at least 6 characters',eCode:'Enter the code we sent you',eSent:'Code sent to your email',suCodeMsg:'Enter the code sent to {e}',suLinkMsg:'We sent a confirmation link to {e}. Open your email and tap the link — it activates your account and signs you in automatically.',eResetSent:'Reset link sent to your email',ePassSaved:'Password updated',eAuth:'Couldn\'t sign in, check your details',
 nIn:['Salary','Bonus','Gift','Eid money','Savings'],nOut:['Expense','Emergency','Adjustment'],
 bN:['First goal','First step','Halfway','Goal complete','7-day streak','3 goals done','Athlete','Pro saver'],
 units:{km:'km',kg:'kg',rep:'reps',min:'min',page:'pages',step:'steps',cup:'cups',day:'days',custom:'Other'},
@@ -836,12 +848,13 @@ async function sendSignupCode(resend){
   }
   if(!pendingSignup)return;
   const btn=$('suSendBtn');busy(btn,true);
-  const{error}=await sb.auth.signUp({email:pendingSignup.email,password:pendingSignup.password,options:{data:{name:pendingSignup.name}}});
+  const{error}=await sb.auth.signUp({email:pendingSignup.email,password:pendingSignup.password,options:{data:{name:pendingSignup.name},emailRedirectTo:window.location.origin+window.location.pathname}});
   busy(btn,false);
   if(error){toast(error.message||T.eAuth);return}
   $('signupForm').classList.add('hide');$('signupCodeForm').classList.remove('hide');
-  $('suCodeMsg').textContent=tf('suCodeMsg',{e:pendingSignup.email});
-  $('suCode').value='';
+  $('signupCodeForm').querySelector('.field').classList.add('hide');
+  $('signupCodeForm').querySelector('.btn-gold').classList.add('hide');
+  $('suCodeMsg').textContent=tf('suLinkMsg',{e:pendingSignup.email});
   toast(T.eSent);
 }
 
@@ -889,8 +902,20 @@ async function signInWithGoogle(){
   }
 }
 
+// ----- Guest mode (local only, no account) -----
+const GUEST_KEY='hadafak_guest';
+function guestLogin(){
+  try{localStorage.setItem(GUEST_KEY,'1')}catch(e){}
+  _uid='guest';
+  state=loadUserData('guest');
+  if(!state.bInit){state.bInit=1;save()}
+  _next=state.name?'home':'welcome';
+  _go();
+}
+
 async function doSignOut(){
   closeSheets();
+  try{localStorage.removeItem(GUEST_KEY)}catch(e){}
   await sb.auth.signOut();
   state=migrate({goals:[]});_uid=null;curId=null;
   switchAuth('login');
@@ -944,9 +969,14 @@ sb.auth.onAuthStateChange((event,session)=>{
     return;
   }
   if(session&&session.user){
+    try{localStorage.removeItem(GUEST_KEY)}catch(e){}
     _uid=session.user.id;
     state=loadUserData(_uid);
     if(!state.bInit){badgeStatus().forEach((ok,i)=>{if(ok&&state.badges.indexOf(i)<0)state.badges.push(i)});state.bInit=1;save()}
+    _next=state.name?'home':'welcome';
+  }else if(localStorage.getItem(GUEST_KEY)==='1'){
+    _uid='guest';
+    state=loadUserData('guest');
     _next=state.name?'home':'welcome';
   }else{
     _uid=null;_next='auth';switchAuth('login');
