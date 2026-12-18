@@ -523,7 +523,8 @@ const CATS=[['car','🚗','buy','money'],['phone','📱','buy','money'],['watch'
 const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 const PAUSE='<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
 const KEY='hadafak_v1';
-const SITE_URL='yoursite.com';
+const SITE_URL='e53s.github.io/hadafak';            // يظهر داخل الصورة (قصير ومرتب)
+const SITE_LINK='https://e53s.github.io/hadafak/';  // يظهر في الوصف (رابط كامل قابل للضغط)
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let T={},locale='ar-u-nu-latn';
 let state=migrate({goals:[]});
@@ -785,7 +786,7 @@ async function shareGoal(gArg){
   x.fillStyle='#8ea59a';x.font='500 40px '+fb;x.fillText(isDone(g)?T.complete+' 🏆':tf('left',{n:fmtUr(Math.max(0,g.target-g.saved),g)}),W/2,1205);
   x.fillStyle='#d9b66a';x.font='700 34px '+fb;x.fillText(T.shareQ+'  #'+(state.lang==='ar'||state.lang==='ur'?'هدفك':'Hadafak'),W/2,1272);
   x.fillStyle='rgba(217,182,106,.6)';x.font='500 26px '+fb;x.fillText('🌐 '+SITE_URL,W/2,1310);
-  shareText=tf('shareTxt',{g:g.name,p:pp})+'\n🌐 '+SITE_URL;
+  shareText=tf('shareTxt',{g:g.name,p:pp})+'\n🌐 '+SITE_LINK;
   $('shareImg').src=c.toDataURL('image/png');shareFile=null;
   try{const b=await new Promise(r=>c.toBlob(r,'image/png'));if(b)shareFile=new File([b],'hadafak.png',{type:'image/png'})}catch(e){}
   $('shareBtn').classList.toggle('hide',!(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})));
